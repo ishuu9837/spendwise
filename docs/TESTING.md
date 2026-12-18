@@ -33,7 +33,8 @@ The aggregation test inserts $0.10 and $0.20 of food, $12 of other spending, $8 
 1. Cloned the local repository into a fresh directory using `git clone --no-local`. Ran `npm run install-all`, supplied an isolated running MongoDB URI and generated secret in the clone’s server environment, then ran `npm run dev`. The Vite proxy returned a successful health response.
 2. Ran `npm run smoke` in a second terminal. It registered and logged in a random account, set a $10 budget, created a $12.75 lunch, checked filtered results, summary, category and month totals, deleted the expense and verified an empty ledger and zero total. All assertions passed. Use only a disposable database because the account remains.
 3. Ran `npm run seed`. In headless Chromium, signed in with the printed demo credentials, checked the charts and recent items, reduced the budget to trigger a warning and added an expense. At 375 pixels wide, edited the item, searched for it, accepted deletion, reset filters, advanced a page, reloaded the protected page, signed out and registered a new account. Checked for horizontal overflow on the dashboard and expense list. The desktop viewport was 1360 × 850. The browser checks passed both through Vite and against the built client served by Express.
-4. The browser checks were separate development checks. They are outside the 27 automated tests. Cross-browser testing and an Atlas deployment remain unverified.
+4. Verified the [live Render application](https://spendwise-yeswar.onrender.com/) against MongoDB Atlas in Chromium. Registered a synthetic account, set a $10 budget, added a $12.75 expense and checked the $2.75 warning. Signed out and back in, reloaded and verified persistence. Edited the record, searched, deleted it, disabled the budget, verified a zero total and signed out. A single empty test account remains.
+5. Browser checks are separate from the 27 automated tests. Cross-browser testing remains outstanding.
 
 ## Browser preview
 

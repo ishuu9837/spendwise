@@ -2,9 +2,11 @@
 
 SpendWise is a personal expense tracker. Record a purchase, compare monthly totals, and see which categories account for the most spending. Each account has a private ledger and an optional monthly spending limit.
 
-[**Open the interactive demo**](https://spendwise-yeswar.onrender.com/demo/) · [API guide](docs/API.md) · [Verification results](docs/TESTING.md)
+[**Open SpendWise**](https://spendwise-yeswar.onrender.com/) · [**Try without signing in**](https://spendwise-yeswar.onrender.com/demo/) · [API guide](docs/API.md) · [Verification results](docs/TESTING.md)
 
-The public preview runs in your browser with 42 fictional transactions. Try changing the budget or editing an expense. Refresh to reset the data. No sign-in is required. To test registration, authentication and MongoDB storage, follow the quick start below.
+The [live app](https://spendwise-yeswar.onrender.com/) uses Express on Render and MongoDB Atlas. Register to save expenses across sessions. This is a portfolio project. Use sample transactions and a unique password.
+
+The [no-login demo](https://spendwise-yeswar.onrender.com/demo/) runs in your browser with 42 fictional transactions. Try changing the budget or editing an expense. Refresh to reset the data.
 
 ![SpendWise dashboard with a monthly total, budget progress and category chart](docs/screenshots/dashboard.png)
 
