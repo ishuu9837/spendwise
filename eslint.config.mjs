@@ -7,7 +7,7 @@ export default [
   js.configs.recommended,
   { languageOptions: { globals: { ...globals.node, ...globals.jest } } },
   {
-    files: ['**/*.jsx', 'client/src/**/*.js'],
+    files: ['**/*.jsx', 'client/**/*.js'],
     languageOptions: {
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
