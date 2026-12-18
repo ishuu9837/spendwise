@@ -3,9 +3,10 @@ import { LogOut, LayoutDashboard, ReceiptText } from 'lucide-react';
 import { useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
+import { lazy, Suspense } from 'react';
 import Expenses from './pages/Expenses';
 import { Brand } from './components/Common';
+const Dashboard = lazy(() => import('./pages/Dashboard'));
 export default function App() {
   const { user, logout } = useAuth();
   if (!user)
@@ -47,7 +48,14 @@ export default function App() {
       </header>
       <main className="wrap">
         <Routes>
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/dashboard"
+            element={
+              <Suspense fallback={<p role="status">Loading dashboard…</p>}>
+                <Dashboard />
+              </Suspense>
+            }
+          />
           <Route path="/expenses" element={<Expenses />} />
           <Route path="*" element={<Navigate replace to="/dashboard" />} />
         </Routes>

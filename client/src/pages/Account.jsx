@@ -37,16 +37,16 @@ export default function Account({ register = false }) {
           <div className="card back"></div>
           <div className="card front">
             <Brand />
-            <span>••••　 ••••　 ••••　 0248</span>
+            <span>•••• •••• •••• 0248</span>
             <b>USD</b>
           </div>
         </div>
         <div>
-          <h1>
+          <div className="pitch">
             Know where your
             <br />
             money goes.
-          </h1>
+          </div>
           <p>Track daily expenses and see how they add up.</p>
         </div>
       </aside>
