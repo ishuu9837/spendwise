@@ -2,7 +2,7 @@
 
 SpendWise is a personal expense tracker. Record a purchase, compare monthly totals, and see which categories account for the most spending. Each account has a private ledger and an optional monthly spending limit.
 
-[**Open the interactive demo**](https://rawcdn.githack.com/ishuu9837/spendwise/faae9f203c912ec5508b4c62ff31dba7c57deaad/index.html) · [API guide](docs/API.md) · [Verification results](docs/TESTING.md)
+[**Open the interactive demo**](https://spendwise-yeswar.onrender.com/demo/) · [API guide](docs/API.md) · [Verification results](docs/TESTING.md)
 
 The public preview runs in your browser with 42 fictional transactions. Try changing the budget or editing an expense. Refresh to reset the data. No sign-in is required. To test registration, authentication and MongoDB storage, follow the quick start below.
 
@@ -133,7 +133,18 @@ npm run build
 npm start
 ```
 
-The separate `showcase` branch contains the static demo served through raw.githack.com. Rebuild it with `npm run showcase` after installing dependencies. Serve `client/showcase-dist/` with a static HTTP server. This build uses hash routing and a sample ledger held in memory. It does not contact the account API or store session tokens.
+### Hosted sample and full application
+
+The [Render demo](https://spendwise-yeswar.onrender.com/demo/) uses the same UI with a sample ledger held in browser memory. It uses hash routing and never contacts the account API or stores session tokens. The separate `showcase` branch contains a static build of this demo.
+
+To serve both versions from one host, build the client as above, then run `npm run showcase` and use `npm run hosted` as the start command in place of `npm start`. Keep `NODE_ENV=production`. Render supplies the external URL and port. For another host, set `CLIENT_ORIGIN` explicitly.
+
+| Configuration | Root page | /demo/ | /api/health |
+| --- | --- | --- | --- |
+| No MONGO_URI | Redirect to demo | Sample ledger | Reports showcase mode. Account endpoints return 503. |
+| MONGO_URI and JWT_SECRET configured | Full application | Sample ledger | Reports success once the database has connected. |
+
+A configured database connection that fails stops startup. The normal `npm start` command always requires a database and secret.
 
 ## AI Development Experience
 

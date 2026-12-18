@@ -37,7 +37,7 @@ The aggregation test inserts $0.10 and $0.20 of food, $12 of other spending, $8 
 
 ## Browser preview
 
-Tested the static showcase in Chromium at desktop and phone widths. Verified adding, editing, searching, deleting, paging, updating the budget and resetting the demo. The browser issued no fetch or XMLHttpRequest requests and left the token key empty. The sample ledger has two dedicated Vitest tests. The API tests run against MongoDB independently.
+Tested the local static showcase and the [public Render demo](https://spendwise-yeswar.onrender.com/demo/) in Chromium at desktop and phone widths. Verified adding, editing, searching, deleting, paging, updating the budget and resetting the demo. The browser issued no fetch or XMLHttpRequest requests and left the token key empty. The sample ledger has two dedicated Vitest tests. The API tests run against MongoDB independently.
 
 ## Issues found and resolved
 
