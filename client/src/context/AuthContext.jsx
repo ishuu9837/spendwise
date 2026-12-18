@@ -10,6 +10,10 @@ export function AuthProvider({ children }) {
     function clear() {
       setUser(null);
     }
+    function sync(event) {
+      if (event.key === 'token' || event.key === null) window.location.reload();
+    }
+    window.addEventListener('storage', sync);
     window.addEventListener('signedOut', clear);
     const token = localStorage.getItem('token');
     if (token)
@@ -22,7 +26,10 @@ export function AuthProvider({ children }) {
           if (localStorage.getItem('token')) setError(e.message);
         })
         .finally(() => setLoading(false));
-    return () => window.removeEventListener('signedOut', clear);
+    return () => {
+      window.removeEventListener('signedOut', clear);
+      window.removeEventListener('storage', sync);
+    };
   }, []);
   async function authenticate(path, values) {
     const result = await api.post('/auth/' + path, values);

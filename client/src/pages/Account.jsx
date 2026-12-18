@@ -1,3 +1,4 @@
+import { email } from 'zod';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -11,7 +12,7 @@ export default function Account({ register = false }) {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(event.currentTarget));
     if (register && !values.name.trim()) return setError('Enter your name.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
+    if (!email().max(254).safeParse(values.email.trim().toLowerCase()).success)
       return setError('Enter a valid email address.');
     if (
       values.password.length < 8 ||

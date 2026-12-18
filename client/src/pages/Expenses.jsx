@@ -81,11 +81,11 @@ export default function Expenses() {
           </label>
           <label>
             From
-            <input type="date" name="from" />
+            <input type="date" min="1000-01-01" max="9999-12-31" name="from" />
           </label>
           <label>
             To
-            <input type="date" name="to" />
+            <input type="date" min="1000-01-01" max="9999-12-31" name="to" />
           </label>
           <label>
             Sort by

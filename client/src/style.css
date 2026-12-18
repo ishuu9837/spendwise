@@ -596,3 +596,19 @@ ul {
     gap: 0;
   }
 }
+@media (max-width: 760px) {
+  .filters label:nth-child(2) {
+    grid-column: span 2;
+  }
+  .filters label:nth-child(5) {
+    grid-column: span 2;
+  }
+  .filters button:last-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 380px) {
+  .filters label {
+    grid-column: span 2;
+  }
+}

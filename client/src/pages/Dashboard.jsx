@@ -101,6 +101,7 @@ function Charts({ months, breakdown }) {
                 />
                 <Tooltip formatter={money} />
                 <Bar
+                  isAnimationActive={false}
                   dataKey="total"
                   name="Spent"
                   fill="#167863"
@@ -130,6 +131,7 @@ function Charts({ months, breakdown }) {
               <ResponsiveContainer width="100%" height={206}>
                 <PieChart>
                   <Pie
+                    isAnimationActive={false}
                     data={rows}
                     dataKey="total"
                     nameKey="category"
