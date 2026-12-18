@@ -10,7 +10,7 @@ exports.get = (user, _id) => required(Expense.findOne({ user, _id }));
 exports.update = (user, _id, data) =>
   required(
     Expense.findOneAndUpdate({ user, _id }, data, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     }),
   );
