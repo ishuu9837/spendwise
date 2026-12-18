@@ -12,7 +12,8 @@
     "format": "prettier --write server/src server/tests server/scripts client/src client/tests",
     "demo": "concurrently -k \"npm run demo --prefix server\" \"npm run dev --prefix client\"",
     "smoke": "node server/scripts/smoke.js",
-    "showcase": "npm run build --prefix client -- --mode showcase --base ./ --outDir showcase-dist"
+    "showcase": "npm run build --prefix client -- --mode showcase --base ./ --outDir showcase-dist",
+    "hosted": "node server/scripts/hosted.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

@@ -7,7 +7,7 @@ module.exports = z
     PORT: z.coerce.number().int().min(1).max(65535).default(4000),
     CLIENT_ORIGIN: z
       .url({ protocol: /^https?$/ })
-      .default('http://localhost:5173')
+      .default(process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173')
       .transform((value) => new URL(value).origin),
     NODE_ENV: z
       .enum(['test', 'development', 'production'])
