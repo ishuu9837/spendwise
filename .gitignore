@@ -5,3 +5,4 @@ dist/
 coverage/
 *.log
 .DS_Store
+client/showcase-dist/

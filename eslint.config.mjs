@@ -3,7 +3,7 @@ import globals from 'globals';
 import react from 'eslint-plugin-react';
 import hooks from 'eslint-plugin-react-hooks';
 export default [
-  { ignores: ['**/dist/**'] },
+  { ignores: ['**/dist/**', '**/showcase-dist/**'] },
   js.configs.recommended,
   { languageOptions: { globals: { ...globals.node, ...globals.jest } } },
   {

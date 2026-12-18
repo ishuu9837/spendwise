@@ -3,6 +3,21 @@ import { api } from '../api';
 const Context = createContext(null);
 export const useAuth = () => useContext(Context);
 export function AuthProvider({ children }) {
+  if (import.meta.env.MODE === 'showcase') {
+    return (
+      <Context.Provider
+        value={{ user: { name: 'Alex Morgan' }, preview: true }}
+      >
+        <div className="preview-bar">
+          Sample account · Changes reset on refresh. Use fictional data only.
+        </div>
+        {children}
+      </Context.Provider>
+    );
+  }
+  return <Session>{children}</Session>;
+}
+function Session({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(!!localStorage.getItem('token'));
   const [error, setError] = useState('');

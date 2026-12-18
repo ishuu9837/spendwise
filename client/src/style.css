@@ -612,3 +612,15 @@ ul {
     grid-column: span 2;
   }
 }
+.preview-bar {
+  background: #0b3b32;
+  color: #e9f4de;
+  text-align: center;
+  font-size: 0.88rem;
+  padding: 8px 15px;
+}
+@media (max-width: 480px) {
+  .profile:has(.link) b {
+    display: none;
+  }
+}

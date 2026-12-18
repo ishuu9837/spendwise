@@ -8,7 +8,7 @@ import Expenses from './pages/Expenses';
 import { Brand } from './components/Common';
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 export default function App() {
-  const { user, logout } = useAuth();
+  const { user, logout, preview } = useAuth();
   if (!user)
     return (
       <Routes>
@@ -35,14 +35,20 @@ export default function App() {
           <div className="profile">
             <b>{user.name[0].toUpperCase()}</b>
             <span>{user.name}</span>
-            <button
-              onClick={logout}
-              className="icon"
-              aria-label="Sign out"
-              title="Sign out"
-            >
-              <LogOut />
-            </button>
+            {preview ? (
+              <button className="link" onClick={() => window.location.reload()}>
+                Reset demo
+              </button>
+            ) : (
+              <button
+                onClick={logout}
+                className="icon"
+                aria-label="Sign out"
+                title="Sign out"
+              >
+                <LogOut />
+              </button>
+            )}
           </div>
         </div>
       </header>
