@@ -6,7 +6,8 @@
     "start": "node src/server.js",
     "seed": "node scripts/seed.js",
     "test": "jest --runInBand --testTimeout=120000",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "demo": "node scripts/demo.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

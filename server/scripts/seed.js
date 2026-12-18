@@ -45,9 +45,11 @@ async function seed() {
   await Expense.insertMany(rows);
   console.log('Demo account:', email, password);
 }
-seed()
-  .catch((e) => {
-    console.error(e.message);
-    process.exitCode = 1;
-  })
-  .finally(() => mongoose.disconnect());
+module.exports = seed;
+if (require.main === module)
+  seed()
+    .catch((e) => {
+      console.error(e.message);
+      process.exitCode = 1;
+    })
+    .finally(() => mongoose.disconnect());
