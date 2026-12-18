@@ -153,3 +153,44 @@ test('bad query, ID, JSON, unknown route and health', async () => {
   expect((await api.get('/api/missing').expect(404)).body.success).toBe(false);
   await api.get('/api/health').expect(200);
 });
+test('budget can be disabled without dividing by zero', async () => {
+  await call('patch', '/auth/budget', { monthlyBudget: 0 }).expect(200);
+  const summary = await call('get', '/stats/summary').expect(
+    'Cache-Control',
+    'no-store',
+  );
+  expect(summary.body).toMatchObject({
+    total: 0,
+    budget: 0,
+    percentUsed: null,
+  });
+  expect((await call('get', '/stats/by-category')).body).toEqual([]);
+});
+test('restrict browser origins and reject malformed signed subjects', async () => {
+  const denied = await api
+    .get('/api/health')
+    .set('Origin', 'https://unauthorized.invalid')
+    .expect(403);
+  expect(denied.body).toEqual({
+    success: false,
+    message: 'Origin not allowed',
+  });
+  await call(
+    'get',
+    '/auth/me',
+    undefined,
+    jwt.sign({ sub: 'bad' }, process.env.JWT_SECRET),
+  ).expect(401);
+});
+test('reject unknown fields and malformed filters', async () => {
+  for (const query of [
+    'limit=101',
+    'category=Other&category=Food',
+    'sort=passwordHash',
+    'from=2026-13-20',
+    'user=somebody',
+  ]) {
+    const { body } = await call('get', '/expenses?' + query).expect(422);
+    expect(body).toMatchObject({ success: false, errors: expect.any(Array) });
+  }
+});

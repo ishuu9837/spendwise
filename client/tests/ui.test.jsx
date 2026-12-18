@@ -73,3 +73,38 @@ it('renders transactions and pagination', async () => {
   expect(screen.getByText('$12.00')).toBeVisible();
   expect(screen.getByText('Next')).toBeDisabled();
 });
+it('saves numeric amounts and notes', async () => {
+  const saved = vi.fn();
+  api.post.mockResolvedValueOnce({});
+  render(<ExpenseForm saved={saved} />);
+  fireEvent.change(screen.getByLabelText('Title'), {
+    target: { value: 'Lunch' },
+  });
+  fireEvent.change(screen.getByLabelText(/Amount/), {
+    target: { value: '12.30' },
+  });
+  fireEvent.change(screen.getByLabelText('Note (optional)'), {
+    target: { value: 'Team meal' },
+  });
+  fireEvent.click(screen.getByRole('button'));
+  await vi.waitFor(() => expect(saved).toHaveBeenCalledOnce());
+  expect(api.post).toHaveBeenCalledWith(
+    '/expenses',
+    expect.objectContaining({
+      title: 'Lunch',
+      note: 'Team meal',
+      amount: 12.3,
+    }),
+  );
+});
+it('recovers from a failed list request and shows the empty state', async () => {
+  api.get
+    .mockRejectedValueOnce(new Error('Connection interrupted'))
+    .mockResolvedValueOnce({ items: [] });
+  render(<Expenses />);
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Connection interrupted',
+  );
+  fireEvent.click(screen.getByText('Retry'));
+  expect(await screen.findByText(/No expenses found/)).toBeVisible();
+});
