@@ -5,7 +5,10 @@ module.exports = z
     MONGO_URI: z.string().regex(/^mongodb(\+srv)?:\/\/.+/),
     JWT_SECRET: z.string().trim().min(32),
     PORT: z.coerce.number().int().min(1).max(65535).default(4000),
-    CLIENT_ORIGIN: z.url().default('http://localhost:5173'),
+    CLIENT_ORIGIN: z
+      .url({ protocol: /^https?$/ })
+      .default('http://localhost:5173')
+      .transform((value) => new URL(value).origin),
     NODE_ENV: z
       .enum(['test', 'development', 'production'])
       .default('development'),

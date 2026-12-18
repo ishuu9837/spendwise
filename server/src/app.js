@@ -1,10 +1,21 @@
 const express = require('express');
 const env = require('./config/env');
 const path = require('node:path');
+const ApiError = require('./utils/ApiError');
 const app = express();
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 app.use(
   require('helmet')(),
-  require('cors')({ origin: env.CLIENT_ORIGIN }),
+  require('cors')({
+    origin(origin, done) {
+      if (origin && origin !== env.CLIENT_ORIGIN)
+        return done(new ApiError(403, 'Origin not allowed'));
+      done(null, true);
+    },
+  }),
   express.json({ limit: '16kb' }),
 );
 if (env.NODE_ENV !== 'test')

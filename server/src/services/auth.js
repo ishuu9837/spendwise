@@ -29,6 +29,8 @@ exports.login = async ({ email, password }) => {
 };
 exports.authenticate = async (token) => {
   const { sub } = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
+  if (typeof sub !== 'string' || !/^[a-f0-9]{24}$/i.test(sub))
+    throw new ApiError(401, 'Invalid token');
   const user = await User.findById(sub);
   if (!user) throw new ApiError(401, 'Unknown account');
   return user;
