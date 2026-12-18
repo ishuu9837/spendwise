@@ -2,7 +2,11 @@
 
 SpendWise is a personal expense tracker. Record a purchase, compare monthly totals, and see which categories account for the most spending. Each account has a private ledger and an optional monthly spending limit.
 
-**Live demo** — TODO: add the public demo link.
+[**Open the interactive demo**](https://rawcdn.githack.com/ishuu9837/spendwise/faae9f203c912ec5508b4c62ff31dba7c57deaad/index.html) · [API guide](docs/API.md) · [Verification results](docs/TESTING.md)
+
+The public preview runs in your browser with 42 fictional transactions. Try changing the budget or editing an expense. Refresh to reset the data. No sign-in is required. To test registration, authentication and MongoDB storage, follow the quick start below.
+
+![SpendWise dashboard with a monthly total, budget progress and category chart](docs/screenshots/dashboard.png)
 
 ## Features
 
@@ -108,14 +112,28 @@ All endpoints start with `/api`. Health, registration and login are public. Use 
 
 ## Screenshots
 
-Follow the [capture instructions](docs/screenshots/README.md) and replace these placeholders with real screenshots.
+These screenshots come from the running MERN app with a disposable sample account.
 
-- [ ] Login and registration
-- [ ] Dashboard with both charts
-- [ ] Filtered expenses
-- [ ] Expense editor
-- [ ] Over-budget warning
-- [ ] Mobile layout
+| Sign in | Create an account |
+| --- | --- |
+| ![Sign in](docs/screenshots/login.png) | ![Registration](docs/screenshots/register.png) |
+| **Filtered transactions** | **Edit a transaction** |
+| ![Filtered expenses](docs/screenshots/expenses.png) | ![Editor](docs/screenshots/edit.png) |
+
+[Dashboard](docs/screenshots/dashboard.png) · [Over-budget warning](docs/screenshots/budget.png) · [Mobile layout](docs/screenshots/mobile.png)
+
+## Hosting
+
+The `main` branch contains the full application. On a Node host with MongoDB access, set `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET` and `CLIENT_ORIGIN` as described above. Use the port provided by the host. The health endpoint is `/api/health`.
+
+```sh
+npm ci --prefix server --omit=dev
+npm ci --prefix client --include=dev
+npm run build
+npm start
+```
+
+The separate `showcase` branch contains the static demo served through raw.githack.com. Rebuild it with `npm run showcase` after installing dependencies. Serve `client/showcase-dist/` with a static HTTP server. This build uses hash routing and a sample ledger held in memory. It does not contact the account API or store session tokens.
 
 ## AI Development Experience
 

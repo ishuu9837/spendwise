@@ -16,12 +16,12 @@ The first command runs both suites. The final two run them separately. Jest star
 
 ## Results
 
-Checked on macOS arm64 with Node 24.22.3 and npm 11.6.2. The automated run passed **25 tests**.
+Checked on macOS arm64 with Node 24.22.3 and npm 11.6.2. The automated run passed **27 tests**.
 
 | Check | Coverage | Result |
 | --- | --- | --- |
 | Jest, Supertest and MongoDB | Registration, duplicate email, invalid inputs, login, profile, missing, expired and malformed tokens, owner isolation, CRUD, search, dates, sort, pagination, aggregates, zero budget, origin checks and error responses | 17 passed |
-| Vitest and React Testing Library | Protected redirect, sign-in validation and submit, expense validation and save, list rendering, retry and empty state, token injection, 401 logout and stale response handling | 8 passed |
+| Vitest and React Testing Library | Protected redirect, sign-in validation and submit, expense validation and save, list rendering, retry and empty state, token injection, 401 logout and stale response handling, demo isolation, totals and sorting | 10 passed |
 | ESLint and Prettier | Both packages, including scripts and tests | Passed |
 | Vite | Production bundle with lazy dashboard import | Passed |
 | npm audit | Root, server and client lockfiles including development dependencies | Zero reported vulnerabilities at verification time |
@@ -33,7 +33,11 @@ The aggregation test inserts $0.10 and $0.20 of food, $12 of other spending, $8 
 1. Cloned the local repository into a fresh directory using `git clone --no-local`. Ran `npm run install-all`, supplied an isolated running MongoDB URI and generated secret in the clone’s server environment, then ran `npm run dev`. The Vite proxy returned a successful health response.
 2. Ran `npm run smoke` in a second terminal. It registered and logged in a random account, set a $10 budget, created a $12.75 lunch, checked filtered results, summary, category and month totals, deleted the expense and verified an empty ledger and zero total. All assertions passed. Use only a disposable database because the account remains.
 3. Ran `npm run seed`. In headless Chromium, signed in with the printed demo credentials, checked the charts and recent items, reduced the budget to trigger a warning and added an expense. At 375 pixels wide, edited the item, searched for it, accepted deletion, reset filters, advanced a page, reloaded the protected page, signed out and registered a new account. Checked for horizontal overflow on the dashboard and expense list. The desktop viewport was 1360 × 850. The browser checks passed both through Vite and against the built client served by Express.
-4. The browser checks were separate development checks. They are outside the 25 automated tests. Cross-browser testing and an Atlas deployment remain unverified.
+4. The browser checks were separate development checks. They are outside the 27 automated tests. Cross-browser testing and an Atlas deployment remain unverified.
+
+## Browser preview
+
+Tested the static showcase in Chromium at desktop and phone widths. Verified adding, editing, searching, deleting, paging, updating the budget and resetting the demo. The browser issued no fetch or XMLHttpRequest requests and left the token key empty. The sample ledger has two dedicated Vitest tests. The API tests run against MongoDB independently.
 
 ## Issues found and resolved
 
